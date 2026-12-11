@@ -1,6 +1,6 @@
 #!/bin/bash
 # Stop hook: nudge once when code was edited this turn and no command ran after the last edit.
-# Speaks only if a non-.md/.txt file was changed (Write/Edit/NotebookEdit) and no
+# Speaks only if a non-doc, non-data file was changed (Write/Edit/NotebookEdit) and no
 # Bash/PowerShell/Agent call came after it. Output is non-blocking feedback
 # (hookSpecificOutput.additionalContext). Fails silent. Text: Anthropic Sonnet 5.5 guide,
 # "Verification on coding tasks". Hook input is JSON on stdin; transcript_path is JSONL.
@@ -15,7 +15,7 @@ try:
         sys.exit(0)
     EDIT = ("Write", "Edit", "NotebookEdit")
     RUN = ("Bash", "PowerShell", "Agent", "Task")
-    DOCS = (".md", ".txt")
+    DOCS = (".md", ".txt", ".csv", ".tsv")
     pending = False  # a code edit with no command after it, this turn
     with open(d.get("transcript_path") or "", encoding="utf-8", errors="replace") as f:
         for line in f:
@@ -43,7 +43,7 @@ try:
                 elif b.get("name") in RUN:
                     pending = False
     if pending:
-        msg = ("When you change code that can be run, built, or type-checked, run a real check that exercises the change before reporting it done: the project\047s tests, type-checker, or build, or the changed command itself. A syntax-only check, or a check command that failed to start, does not count; if all that is missing is the project\047s declared dependencies, install them with its own package manager and lockfile (e.g. npm install, pip install -r requirements.txt), never via sudo or the system package manager, unless told not to. Only if no real check can run here, say which one you did not run and why instead of reporting the change as done.")
+        msg = ("When you change code that can be run, built, or type-checked, run a real check that exercises the change before reporting it done: the project\047s tests, type-checker, or build, or the changed command itself. A syntax-only check, or a check command that failed to start, does not count; if all that is missing is the project\047s declared dependencies, install them with its own package manager and lockfile (e.g. npm install, pip install -r requirements.txt), never via sudo or the system package manager, unless told not to. Only if no real check can run here, say which one you did not run and why instead of reporting the change as done. If you already gave a final summary or a \047## Your turn\047 block earlier this turn, end this reply by restating it in full, updated for this check, so it is not lost behind this note; otherwise just answer the check.")
         print(json.dumps({"hookSpecificOutput": {"hookEventName": "Stop", "additionalContext": msg}}))
 except SystemExit:
     raise

@@ -17,6 +17,11 @@ FETCH_TIMEOUT = 8  # seconds; a slow or offline network must not stall session s
 
 def git(cwd: str, *args: str, timeout: int = 10) -> str:
     env = dict(os.environ, GIT_TERMINAL_PROMPT="0")
+    # An ssh remote could stop at a key-passphrase prompt (GIT_TERMINAL_PROMPT does not cover ssh):
+    # never prompt, unless the person set their own ssh command.
+    if "GIT_SSH_COMMAND" not in env and not subprocess.run(["git", "config", "--get", "core.sshCommand"], cwd=cwd,
+                                                          capture_output=True, text=True).stdout.strip():
+        env["GIT_SSH_COMMAND"] = "ssh -o BatchMode=yes"
     out = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, timeout=timeout, env=env)
     if out.returncode != 0:
         raise RuntimeError(out.stderr.strip())

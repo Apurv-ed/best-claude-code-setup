@@ -157,6 +157,13 @@ if { [[ "$CWD" == "$HOME_DEV"/* ]] || [ -n "$IN_CHOSEN" ]; } && [ -z "$HOLDS_PRO
     fi
 fi
 
+# Behind-remote check (scripts/repo_behind.py): a bounded `git fetch`, then a commit count against
+# the upstream. Silent when current, offline, or there is no upstream; never pulls anything.
+BEHIND_NOTE=""
+if git rev-parse --git-dir > /dev/null 2>&1; then
+    BEHIND_NOTE=$("$PYTHON" "${CLAUDE_PLUGIN_ROOT}/scripts/repo_behind.py" "$CWD" 2>/dev/null)
+fi
+
 # Append instruction Claude will actually see (additionalContext, not systemMessage)
 STARTUP_MSG=$'\n[SESSION START]'
 [ -n "$NO_GIT_NOTE" ] && STARTUP_MSG="$STARTUP_MSG $NO_GIT_NOTE"
@@ -164,6 +171,7 @@ STARTUP_MSG=$'\n[SESSION START]'
 [ -n "$FOLDER_NOTE" ] && STARTUP_MSG="$STARTUP_MSG $FOLDER_NOTE"
 [ -n "$LESSONS_NOTE" ] && STARTUP_MSG="$STARTUP_MSG $LESSONS_NOTE"
 [ -n "$DUE_INTRO_NOTE" ] && STARTUP_MSG="$STARTUP_MSG $DUE_INTRO_NOTE"
+[ -n "$BEHIND_NOTE" ] && STARTUP_MSG="$STARTUP_MSG $BEHIND_NOTE"
 CONTEXT="$CONTEXT$STARTUP_MSG"
 
 printf '%s' "$CONTEXT" | "$PYTHON" -c "

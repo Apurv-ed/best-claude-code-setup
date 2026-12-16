@@ -67,7 +67,7 @@ Chosen option: "Option A", because <reason>.
 7. Tell the user at most 5 plain lines: what changed, anything that needs them. Never use the words MADR, supersede, WARN or ERROR with the user.
 
 ## Converting an existing project (ask first)
-If the project has `docs/decisions.md`, an old changelog layout, or legacy files, ask ONE plain question, e.g. "This project's notes use an older layout. I can reorganise them into the standard one (about N files change; nothing is lost and the old version stays in history). Do it now?" On yes: do only that conversion, in its own commit. On no: do not ask again in this session, and append new decisions to the existing `docs/decisions.md` in its own style; never start `docs/decisions/` next to it. N = the number of files the conversion will create, change or delete.
+If the project has `docs/decisions.md`, an old changelog layout, or legacy files, ask ONE plain question, e.g. "This project's notes use an older layout. I can reorganise them into the standard one (about N files change; nothing is lost and the old version stays in history). My pick: do it now, because <reason> - ok?" On yes: do only that conversion, in its own commit. On no: do not ask again in this session, and append new decisions to the existing `docs/decisions.md` in its own style; never start `docs/decisions/` next to it. N = the number of files the conversion will create, change or delete.
 
 Splitting `docs/decisions.md`:
 - One file per `##` entry, oldest = 0001; title from the heading, `date:` from the heading date.

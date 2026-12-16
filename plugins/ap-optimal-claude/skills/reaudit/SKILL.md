@@ -67,7 +67,7 @@ Checkers are wrong too. For each high or medium finding:
 
 Same audit, repeated until a round finds no major problem. For work that could cost revenue or break something critical: live sites, payments, client emails or data, production, data loss, security.
 
-- Start it when the user types `reaudit loop` (also `reaudit loop project` or `reaudit loop <path or topic>`; same scopes as above), or when you judge the work high-stakes. If you are not sure, do not start it: ask the user "Do you want to run the reaudit loop?" with your recommendation and a one-line reason.
+- Start it when the user types `reaudit loop` (also `reaudit loop project` or `reaudit loop <path or topic>`; same scopes as above), or when you judge the work high-stakes. If you are not sure, do not start it: ask the user "My pick: run the reaudit loop (or skip it), because <reason> - ok?"
 - Round 1: run Steps 1-4 as written.
 - If any HIGH (major) finding survives Step 4: fix every proven finding (Step 5's "ask first" list still applies), run the full tests, then start a NEW round: Steps 1-4 again with fresh checkers (not only the ones that found it), planned again from the changed work. From round 2 every checker runs on `sonnet` except the one owning Approach, which stays on `opus`.
 - Stop when a round has no surviving high finding. Medium and low findings are fixed or reported; they do not start another round.
